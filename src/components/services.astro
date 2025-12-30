@@ -1,0 +1,192 @@
+---
+const services = [
+  {
+    id: "mantenimiento",
+    title: "Mantenimiento Preventivo",
+    icon: "calendar_month",
+    desc: "Asegura el rendimiento óptimo, reduce fallas y extiende la vida útil de tu vehículo.",
+    details: `
+      <p class="text-slate-600 leading-relaxed">
+        Realizamos cambios de aceite, filtros, revisión de niveles, limpieza y diagnóstico general.
+        Ideal para mantener tu vehículo siempre en perfectas condiciones y evitar reparaciones costosas.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Cambio de aceite y filtros</li>
+        <li>✔ Revisión completa de niveles</li>
+        <li>✔ Ajustes menores y limpieza</li>
+        <li>✔ Inspección visual de seguridad</li>
+      </ul>
+    `
+  },
+
+  {
+    id: "diagnostico",
+    title: "Diagnóstico Electrónico",
+    icon: "memory",
+    desc: "Detectamos fallas con precisión utilizando tecnología avanzada.",
+    details: `
+      <p class="text-slate-600 leading-relaxed">
+        Equipos de escaneo profesional para todos los sistemas: motor, ABS, airbag, transmisión, sensores.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Escaneo completo de computadora</li>
+        <li>✔ Diagnóstico de sensores</li>
+        <li>✔ Detección de fallas intermitentes</li>
+      </ul>
+    `
+  },
+
+  {
+    id: "alineacion",
+    title: "Alineación y Balanceo",
+    icon: "settings_ethernet",
+    desc: "Estabilidad, precisión y seguridad al conducir.",
+    details: `
+      <p class="text-slate-600 leading-relaxed">
+        Contamos con equipos digitales para una alineación y balanceo milimétrico.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Alineación computarizada</li>
+        <li>✔ Balanceo dinámico</li>
+        <li>✔ Revisión de dirección y suspensión</li>
+      </ul>
+    `
+  },
+
+  {
+    id: "frenos",
+    title: "Sistema de Frenos",
+    icon: "car_crash",
+    desc: "Tu seguridad es lo primero.",
+    details: `
+      <p class="text-slate-600 leading-relaxed">
+        Servicio completo de frenos: pastillas, discos, purgado y diagnóstico ABS.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Cambio de pastillas y discos</li>
+        <li>✔ Purgado profesional</li>
+        <li>✔ Revisión de ABS y sensores</li>
+      </ul>
+    `
+  }
+];
+---
+
+<section id="servicios" class="w-full py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+
+    <!-- Encabezado -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
+        Nuestros Servicios Especializados
+      </h2>
+      <p class="text-slate-500 mt-3 max-w-2xl mx-auto">
+        Soluciones completas para mantener tu vehículo en perfectas condiciones.
+      </p>
+    </div>
+
+    <!-- Grid principal -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- LISTA DE SERVICIOS -->
+      <div class="flex flex-col gap-4">
+        {services.map((s) => (
+          <button
+            class="service-btn flex items-center gap-4 p-5 rounded-xl border border-slate-200
+                   text-left hover:bg-red-50 transition cursor-pointer"
+            data-service={s.id}
+          >
+            <div class="flex items-center justify-center size-14 rounded-xl bg-red-100 text-red-600">
+              <span class="material-symbols-outlined text-3xl">{s.icon}</span>
+            </div>
+            <div>
+              <p class="text-lg font-bold text-slate-900">{s.title}</p>
+              <p class="text-slate-500 text-sm">{s.desc}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- PANEL DERECHA -->
+      <div
+        id="service-panel"
+        class="lg:col-span-2 p-10 rounded-2xl border border-slate-200 shadow-sm bg-white transition-all duration-300"
+      >
+        <h3 id="service-title" class="text-2xl font-bold text-slate-900 mb-4">
+          Selecciona un servicio
+        </h3>
+
+        <div id="service-content" class="text-slate-500">
+          Haz clic en uno de los servicios de la izquierda para ver más información.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script dinámico -->
+  <script>
+    const data: Record<string, { title: string; html: string }> = { 
+      "mantenimiento": { title: "Mantenimiento Preventivo", html: `
+      <p class="text-slate-600 leading-relaxed">
+        Realizamos cambios de aceite, filtros, revisión de niveles, limpieza y diagnóstico general.
+        Ideal para mantener tu vehículo siempre en perfectas condiciones y evitar reparaciones costosas.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Cambio de aceite y filtros</li>
+        <li>✔ Revisión completa de niveles</li>
+        <li>✔ Ajustes menores y limpieza</li>
+        <li>✔ Inspección visual de seguridad</li>
+      </ul>
+    ` },
+      "diagnostico": { title: "Diagnóstico Electrónico", html: `
+      <p class="text-slate-600 leading-relaxed">
+        Equipos de escaneo profesional para todos los sistemas: motor, ABS, airbag, transmisión, sensores.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Escaneo completo de computadora</li>
+        <li>✔ Diagnóstico de sensores</li>
+        <li>✔ Detección de fallas intermitentes</li>
+      </ul>
+    ` },
+      "alineacion": { title: "Alineación y Balanceo", html: `
+      <p class="text-slate-600 leading-relaxed">
+        Contamos con equipos digitales para una alineación y balanceo milimétrico.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Alineación computarizada</li>
+        <li>✔ Balanceo dinámico</li>
+        <li>✔ Revisión de dirección y suspensión</li>
+      </ul>
+    ` },
+      "frenos": { title: "Sistema de Frenos", html: `
+      <p class="text-slate-600 leading-relaxed">
+        Servicio completo de frenos: pastillas, discos, purgado y diagnóstico ABS.
+      </p>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>✔ Cambio de pastillas y discos</li>
+        <li>✔ Purgado profesional</li>
+        <li>✔ Revisión de ABS y sensores</li>
+      </ul>
+    ` }
+    };
+
+    document.querySelectorAll('.service-btn').forEach((btn) => {
+      const el = btn as HTMLElement;
+      el.addEventListener('click', () => {
+        const key = el.dataset.service!;
+        const titleElement = document.getElementById('service-title');
+        const contentElement = document.getElementById('service-content');
+        const panel = document.getElementById('service-panel');
+        
+        if (titleElement && contentElement && panel && key) {
+          titleElement.innerText = data[key].title;
+          contentElement.innerHTML = data[key].html;
+
+          // Animación suave del panel
+          panel.classList.add('scale-[1.01]', 'shadow-lg');
+          setTimeout(() => panel.classList.remove('scale-[1.01]', 'shadow-lg'), 150);
+        }
+      });
+    });
+  </script>
+</section>

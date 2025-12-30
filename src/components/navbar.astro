@@ -1,0 +1,165 @@
+---
+const links = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#nosotros", label: "Nosotros" },
+  { href: "#testimonios", label: "Testimonios" },
+  { href: "#contacto", label: "Contacto" },
+];
+---
+
+<header class="sticky top-0 z-50">
+  <style>
+    /* Estado inicial: transparente */
+    #main-nav {
+      background: transparent;
+      backdrop-filter: none;
+      transition: background 250ms ease, backdrop-filter 250ms ease, border-color 250ms ease;
+    }
+
+    /* Estado con scroll: usa tu degradado */
+    #main-nav[data-scrolled="true"] {
+      --split: clamp(430px, 48vw, 650px);
+
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(255,255,255,0.10) 0%,
+          rgba(0,0,0,0.65) 40%,
+          transparent 75%
+        ),
+        linear-gradient(
+          110deg,
+          #000000 0 var(--split),
+          #4c0a0a calc(var(--split) + 2%),
+          #7f1d1d calc(var(--split) + 8%),
+          #b91c1c 100%
+        );
+
+      backdrop-filter: blur(4px);
+    }
+  </style>
+
+  <nav
+    id="main-nav"
+    data-scrolled="false"
+    class="relative text-white"
+  >
+    <div class="mx-auto flex h-24 max-w-7xl items-center px-4 md:px-6">
+      <!-- GRID: logo left | menu right -->
+      <div class="grid w-full grid-cols-[auto_1fr] items-center">
+        <!-- LOGO (izquierda) -->
+        <a href="#inicio" class="group inline-flex items-center">
+          <img
+            src="/logotecnicentro.svg"
+            alt="Tecnicentro"
+            class="h-16 md:h-20 w-auto transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        </a>
+
+        <!-- MENÚ DESKTOP (derecha total) -->
+        <nav class="hidden md:flex justify-end">
+          <ul class="flex items-center gap-8 text-lg font-semibold">
+            {links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="relative text-white/95 hover:text-white transition-colors
+                         after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-white
+                         after:transition-[width] after:duration-300 hover:after:w-full"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <!-- MENÚ MÓVIL (hamburguesa) -->
+        <button
+          id="nav-toggle"
+          class="md:hidden justify-self-end inline-flex size-10 items-center justify-center 
+                 rounded-md ring-1 ring-white/40 text-white bg-white/5 hover:bg-white/10 transition"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENÚ MÓVIL -->
+    <div
+      id="mobile-menu"
+      class="pointer-events-none absolute inset-x-0 top-full z-40 hidden w-full bg-black/95 shadow-sm ring-1 ring-black/70 backdrop-blur transition"
+    >
+      <nav class="mx-auto max-w-7xl px-4 py-4">
+        <ul class="flex flex-col items-center gap-3">
+          {links.map((l) => (
+            <li class="w-full text-center">
+              <a
+                href={l.href}
+                class="block rounded-md px-3 py-2 text-base font-medium text-white/90 hover:bg-white/10 transition"
+                data-close
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <script>
+      const toggle = document.getElementById('nav-toggle');
+      const panel = document.getElementById('mobile-menu');
+      const navBar = document.getElementById('main-nav');
+      const closeLinks = panel?.querySelectorAll('[data-close]');
+
+      const open = () => {
+        panel?.classList.remove('hidden');
+        panel?.classList.remove('pointer-events-none');
+        toggle?.setAttribute('aria-expanded', 'true');
+      };
+
+      const close = () => {
+        panel?.classList.add('hidden');
+        panel?.classList.add('pointer-events-none');
+        toggle?.setAttribute('aria-expanded', 'false');
+      };
+
+      toggle?.addEventListener('click', () => {
+        if (panel?.classList.contains('hidden')) {
+          open();
+        } else {
+          close();
+        }
+      });
+
+      closeLinks?.forEach((a) => a.addEventListener('click', close));
+
+      // cerrar cuando pase a desktop
+      const mql = window.matchMedia('(min-width: 768px)');
+      mql.addEventListener('change', (e) => {
+        if (e.matches) close();
+      });
+
+      // NAV TRANSPARENTE → DEGRADADO AL HACER SCROLL
+      const handleScroll = () => {
+        if (!navBar) return;
+        if (window.scrollY > 10) {
+          navBar.setAttribute('data-scrolled', 'true');
+        } else {
+          navBar.setAttribute('data-scrolled', 'false');
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      // Estado inicial según posición actual
+      handleScroll();
+    </script>
+  </nav>
+</header>

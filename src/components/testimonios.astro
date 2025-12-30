@@ -1,0 +1,102 @@
+---
+const testimonials = [
+  {
+    name: "Laura Gómez",
+    role: "Cliente frecuente",
+    avatar:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCk-iwVyqqfjQWn_NlKAur6AmdNoSh3gehq_bt5oFJwVIzJ3UH0Mln_iOAr4bFiPQlFvO8A9thT-4CVgtmyjWBOG4ykdbtcgVjJ7rN7isW0tsFUuEbSLq_oFHXa_jm44uRX-zB_6sioq4plOEQAmGFgcKbaSHil6QIiqeEr8M8Ot-Szzqv08yHAWTA8_zIHWJmpdqL5pWo3gI5I1dI-jCKAEayBv_2FeL24IXB0yxcejkNYAqZLQHLinJc6NkrrD_bwveliq-z57kI",
+    text:
+      "El servicio fue rápido y profesional. Me explicaron todo el proceso con detalle y el coche quedó perfecto. ¡Totalmente recomendados!",
+  },
+  {
+    name: "Carlos Rodríguez",
+    role: "Mantenimiento y reparación",
+    avatar:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCXGjiuOiSH0pGImXnqUNhJjbw48TIa79BxjqxcrufvTN2BDk6gJAz7wWCbXnkgpr0ePsI_7hRH0tv5TNUWM2HCdgFNPmmc88-XXjtBnIJPe4F4WiF_Yk6HO8x1pmRPmroRycvFzEjleMwTpMDnmjXUDqsGxWjOoPsF_FVSFFpCFUEoGhW4CgFtr_IllHLLUOQhR1OpRmznKQfvlehrtunoQNPGNxQm9HBYo5LVRXPTvs__lmlC-d1yBw8vwOso9x7A97siJdU7KDw",
+    text:
+      "Llevo años trayendo mi auto. La confianza y la calidad del trabajo son inigualables. Siempre transparentes con los precios.",
+  },
+  {
+    name: "Ana Martínez",
+    role: "Viajes largos y revisiones",
+    avatar:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDUe-FXuh3Ii-6lDPt7_f4ITBB2p_ADgqn-D7X81CXgRunuAbWEjennFygjZEqOLxSeQy6OTvqYCjw7IPrxIOg3asl4diYrE4XHEqVs7sSD6Aobqq7VuRuxq9-P4Fn1TIryhXsUyzizNnC-x_LNGRQQez8RFdjG9oUkV8K6Kq057Cdo_bDJhKclV4kjNRkBmJE7t5MKyRxACB2MRoM-loLPgY5dDxx8Ub-0luoMkYc3E5kclCXnIyFEkJBETWbYV5v7l_3H5HShly0",
+    text:
+      "Me salvaron antes de un viaje largo. Detectaron un problema que en otro taller no vieron. Excelente atención al cliente.",
+  },
+];
+---
+
+<section
+  id="testimonios"
+  class="relative w-screen left-1/2 right-1/2 -mx-[50vw] overflow-hidden py-16 md:py-24"
+>
+  <!-- Fondo negro/rojo estilo hero -->
+  <div
+    class="absolute inset-0"
+    style="
+      background:
+        radial-gradient(circle at top left, rgba(248,113,113,0.15) 0, transparent 55%),
+        radial-gradient(circle at bottom right, rgba(0,0,0,0.7) 0, transparent 60%),
+        linear-gradient(115deg, #000000 0%, #111827 30%, #7f1d1d 100%);
+    "
+  ></div>
+
+  <div class="relative w-full max-w-7xl mx-auto px-4 md:px-6">
+    
+    <!-- Encabezado -->
+    <div class="flex flex-col items-center text-center mb-12">
+      <p class="text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-red-300">
+        Opiniones reales
+      </p>
+      <h2 class="mt-3 text-white text-3xl md:text-4xl font-extrabold tracking-tight">
+        Lo que dicen nuestros clientes
+      </h2>
+      <p class="text-red-100/80 mt-3 max-w-2xl">
+        La confianza de quienes nos eligen es nuestro mejor aval. Así describen su
+        experiencia en nuestro taller automotriz.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {testimonials.map((t) => (
+        <article
+          class="
+            flex h-full flex-col gap-4 rounded-2xl border border-red-400/25 bg-white/5
+            p-6 backdrop-blur-md
+          "
+        >
+          <div class="flex items-center gap-4">
+            <img
+              src={t.avatar}
+              alt={`Foto de perfil de ${t.name}`}
+              class="size-12 rounded-full object-cover ring-2 ring-red-500/70"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p class="text-white font-semibold">{t.name}</p>
+              <p class="text-red-200 text-xs">{t.role}</p>
+              <div class="mt-1 flex text-red-400">
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-red-50/95 leading-relaxed">“{t.text}”</p>
+
+          <div class="mt-auto pt-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-red-300/80">
+            <span class="inline-block h-px w-6 bg-red-500/70"></span>
+            <span>Servicio verificado</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
